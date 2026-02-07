@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffcccb;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 6vw, 2.5rem);
+      color: #d63447;
+      margin: 0 20px;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      margin: 0 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      transition: transform 0.2s ease;
+    }
+    #yesButton {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #noButton {
+      background-color: #f44336;
+      color: white;
+    }
+    .message {
+      display: none;
+      margin-top: 20px;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      color: #333;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    .heart-balloon {
+      position: absolute;
+      font-size: clamp(2rem, 10vw, 3rem);
+      color: #d63447;
+      animation: float 6s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+      25% {
+        transform: translate(20vw, -10vh);
+      }
+      50% {
+        transform: translate(-15vw, 15vh);
+      }
+      75% {
+        transform: translate(10vw, -20vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yesButton">Yes</button>
+      <button id="noButton">No</button>
+    </div>
+    <div class="message" id="message">
+      <p>Yayy! I knew you’d say yes, hehe. My love,</p>
+      <p>Being with you feels like the world finally makes sense. Your smile is my favorite place, your voice is my calm, and your heart is the safest home I’ve ever known.</p>
+      <p>Thank you for choosing me, for loving me, and for being the most beautiful part of my life.</p>
+    </div>
+  </div>
+  <div class="heart-balloon">❤️</div>
+
+  <script>
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const message = document.getElementById('message');
+
+    yesButton.addEventListener('click', () => {
+      message.style.display = 'block';
+      document.querySelector('.buttons').style.display = 'none';
+      document.querySelector('h1').style.display = 'none';
+    });
+
+    noButton.addEventListener('click', () => {
+      const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+      noButton.style.position = 'absolute';
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+    });
+  </script>
+</body>
+</html>
